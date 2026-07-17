@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f211d"/>
+  <circle cx="256" cy="256" r="155" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <text x="256" y="315" fill="#ffffff" font-family="Arial, sans-serif" font-size="168" font-weight="700" text-anchor="middle">HD</text>
+  <path d="M172 391h168" stroke="#c5161d" stroke-width="8" stroke-linecap="round"/>
+</svg>
