@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1d1b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hot Dog Vintage">
+  <meta name="description" content="Centro de control compartido para una tienda vintage.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Hot Dog Vintage</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Hot Dog Vintage, inicio">
+        <span class="brand-mark">HD</span>
+        <span><strong>HOT DOG VINTAGE</strong><small>RETAIL OPERATIONS</small></span>
+      </a>
+
+      <nav class="side-nav">
+        <button class="nav-item is-active" data-view="inicio">
+          <span aria-hidden="true">⌂</span><span>Inicio</span>
+        </button>
+        <button class="nav-item" data-view="finanzas">
+          <span aria-hidden="true">↗</span><span>Finanzas</span>
+        </button>
+        <button class="nav-item" data-view="calendario">
+          <span aria-hidden="true">□</span><span>Calendario</span>
+        </button>
+        <button class="nav-item" data-view="inventario">
+          <span aria-hidden="true">◇</span><span>Inventario</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <button class="nav-item" id="settingsButton">
+          <span aria-hidden="true">⚙</span><span>Configuración</span>
+        </button>
+        <div class="sync-status">
+          <span class="status-dot"></span>
+          <span><strong>Modo demo</strong><small>Datos en este dispositivo</small></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HOT DOG VINTAGE · DIRECCIÓN</p>
+          <h1 id="pageTitle">Panel de dirección</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="installButton" aria-label="Instalar como app" hidden>↓</button>
+          <button class="button button-primary" id="newEntryButton"><span>＋</span> Añadir</button>
+          <button class="avatar" id="profileButton" aria-label="Abrir configuración">RM</button>
+        </div>
+      </header>
+
+      <section class="view is-visible" id="view-inicio">
+        <div class="hero">
+          <div>
+            <p class="hero-kicker">INFORME DE GESTIÓN · 16 JUL 2026</p>
+            <h2>Resumen ejecutivo</h2>
+            <p>Situación comercial, financiera y operativa consolidada.</p>
+          </div>
+          <div class="hero-meta">
+            <span class="live-pill"><i></i> DATOS DE DEMOSTRACIÓN</span>
+            <span id="dataModeLabel">Datos de demostración</span>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Indicadores principales">
+          <article class="kpi-card">
+            <div class="kpi-top"><span>Facturación neta</span><span class="trend positive">Δ <b id="revenueDelta">0,0%</b></span></div>
+            <strong class="kpi-value" id="revenueKpi">—</strong>
+            <span class="kpi-caption" id="revenueCaption">julio · variación mensual</span>
+            <div class="sparkline" id="revenueSpark" aria-hidden="true"></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span>Resultado operativo</span><span class="trend positive" id="marginBadge">31,2%</span></div>
+            <strong class="kpi-value" id="profitKpi">—</strong>
+            <span class="kpi-caption">antes de impuestos</span>
+            <div class="sparkline" id="profitSpark" aria-hidden="true"></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span>Coste operativo</span><span class="trend neutral">CONTROL</span></div>
+            <strong class="kpi-value" id="expenseKpi">—</strong>
+            <span class="kpi-caption" id="expenseCaption">compras, estructura y actividad</span>
+            <div class="sparkline" id="expenseSpark" aria-hidden="true"></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span>Stock disponible</span><span class="trend neutral" id="stockLow">—</span></div>
+            <strong class="kpi-value" id="stockKpi">—</strong>
+            <span class="kpi-caption">kilogramos comercializables</span>
+            <div class="stock-progress"><span id="stockProgress"></span></div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel chart-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">EVOLUCIÓN COMERCIAL</p><h3>Ingresos y costes operativos</h3></div>
+              <div class="legend" aria-label="Leyenda">
+                <span><i class="legend-income"></i> Ventas</span>
+                <span><i class="legend-expense"></i> Costes</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="performanceChart"></div>
+          </section>
+
+          <section class="panel calendar-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">RADAR COMERCIAL · GALICIA</p><h3>Mercados y festivales</h3></div>
+              <button class="text-button" data-go="calendario">Ver calendario →</button>
+            </div>
+            <div class="month-switch">
+              <button id="prevMonth" aria-label="Mes anterior">‹</button>
+              <strong id="miniMonthLabel">Julio 2026</strong>
+              <button id="nextMonth" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="mini-calendar" id="miniCalendar"></div>
+            <div class="upcoming-list" id="upcomingList"></div>
+          </section>
+        </div>
+
+        <section class="panel activity-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">REGISTRO OPERATIVO</p><h3>Últimos movimientos</h3></div>
+            <button class="text-button" data-go="finanzas">Ver todos →</button>
+          </div>
+          <div class="activity-table" id="recentActivity"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-finanzas">
+        <div class="page-intro">
+          <div><p class="eyebrow">CONTROL FINANCIERO</p><h2>Finanzas</h2><p>Registro de ventas, compras y gastos operativos.</p></div>
+          <div class="button-row">
+            <button class="button" id="scanInvoiceButton">▣ Escanear factura</button>
+            <button class="button button-primary" id="financeEntryButton">＋ Nuevo movimiento</button>
+          </div>
+        </div>
+        <div class="kpi-grid kpi-grid-3" id="financeSummary"></div>
+        <section class="panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">LIBRO DE MOVIMIENTOS</p><h3>Ingresos y gastos</h3></div>
+            <select id="transactionFilter" class="select" aria-label="Filtrar movimientos">
+              <option value="all">Todos</option>
+              <option value="income">Ingresos</option>
+              <option value="expense">Gastos</option>
+            </select>
+          </div>
+          <div class="activity-table finance-table" id="transactionsTable"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-calendario">
+        <div class="page-intro">
+          <div><p class="eyebrow">INTELIGENCIA COMERCIAL · GALICIA</p><h2>Agenda comercial</h2><p>Mercados recurrentes y festivales de rock, pop y cultura urbana.</p></div>
+          <button class="button button-primary" id="newEventButton">＋ Añadir evento</button>
+        </div>
+        <div class="two-month-grid" id="fullCalendar"></div>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">PRÓXIMAS FECHAS</p><h3>Agenda</h3></div></div>
+          <div class="agenda-list" id="agendaList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-inventario">
+        <div class="page-intro">
+          <div><p class="eyebrow">OPERACIONES</p><h2>Stock por lotes</h2><p>Control de kilos, coste de adquisición y valor estimado de venta.</p></div>
+          <button class="button button-primary" id="newProductButton">＋ Añadir lote</button>
+        </div>
+        <div class="kpi-grid kpi-grid-3" id="inventorySummary"></div>
+        <section class="panel channel-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">VENTA MULTICANAL</p><h3>Estado de integraciones</h3></div>
+          </div>
+          <div class="channel-grid">
+            <div class="channel-row">
+              <div class="channel-logo">VI</div>
+              <div><strong>Vinted Pro</strong><small>Catálogo, stock, pedidos y ventas</small></div>
+              <span class="status-badge priority">ACCESO POR APROBACIÓN</span>
+            </div>
+            <div class="channel-row">
+              <div class="channel-logo">WA</div>
+              <div><strong>Wallapop</strong><small>Seguimiento interno y actualización manual</small></div>
+              <span class="status-badge">SIN API PÚBLICA</span>
+            </div>
+            <div class="channel-row">
+              <div class="channel-logo">HD</div>
+              <div><strong>Venta directa</strong><small>Mercados, festivales y canal propio</small></div>
+              <span class="status-badge">ACTIVO</span>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">LOTES DE COMPRA</p><h3>Stock actual</h3></div></div>
+          <div class="inventory-grid" id="inventoryGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <button class="mobile-nav-item is-active" data-view="inicio"><span>⌂</span><small>Inicio</small></button>
+      <button class="mobile-nav-item" data-view="finanzas"><span>↗</span><small>Finanzas</small></button>
+      <button class="mobile-add" id="mobileAddButton" aria-label="Añadir">＋</button>
+      <button class="mobile-nav-item" data-view="calendario"><span>□</span><small>Agenda</small></button>
+      <button class="mobile-nav-item" data-view="inventario"><span>◇</span><small>Stock</small></button>
+    </nav>
+  </div>
+
+  <dialog id="actionDialog" class="dialog">
+    <div class="dialog-header"><div><p class="eyebrow">ACCIÓN RÁPIDA</p><h2>¿Qué quieres añadir?</h2></div><button class="close-button" data-close aria-label="Cerrar">×</button></div>
+    <div class="action-grid">
+      <button class="action-card" data-action="transaction"><span>↗</span><strong>Movimiento</strong><small>Venta, compra o gasto</small></button>
+      <button class="action-card" data-action="invoice"><span>▣</span><strong>Factura</strong><small>Fotografiar o adjuntar</small></button>
+      <button class="action-card" data-action="event"><span>□</span><strong>Evento</strong><small>Feria, festival o tarea</small></button>
+      <button class="action-card" data-action="product"><span>◇</span><strong>Lote de stock</strong><small>Registrar compra por kilos</small></button>
+    </div>
+  </dialog>
+
+  <dialog id="transactionDialog" class="dialog">
+    <form id="transactionForm">
+      <div class="dialog-header"><div><p class="eyebrow">FINANZAS</p><h2>Nuevo movimiento</h2></div><button type="button" class="close-button" data-close aria-label="Cerrar">×</button></div>
+      <div class="segmented">
+        <label><input type="radio" name="type" value="income" checked><span>Ingreso</span></label>
+        <label><input type="radio" name="type" value="expense"><span>Gasto</span></label>
+      </div>
+      <div class="form-grid">
+        <label class="field field-wide">Concepto<input name="concept" required placeholder="Ej. Venta chaqueta Levi's"></label>
+        <label class="field">Importe (€)<input name="amount" required inputmode="decimal" type="number" min="0.01" step="0.01" placeholder="0,00"></label>
+        <label class="field">Fecha<input name="date" required type="date"></label>
+        <label class="field">Categoría<select name="category"><option>Ventas</option><option>Stock</option><option>Ferias</option><option>Transporte</option><option>Marketing</option><option>Operaciones</option><option>Otros</option></select></label>
+        <label class="field">Método<select name="method"><option>Tarjeta</option><option>Efectivo</option><option>Transferencia</option><option>Bizum</option></select></label>
+        <label class="field field-wide">Notas<textarea name="notes" rows="2" placeholder="Opcional"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Guardar movimiento</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="eventDialog" class="dialog">
+    <form id="eventForm">
+      <div class="dialog-header"><div><p class="eyebrow">CALENDARIO</p><h2>Nuevo evento</h2></div><button type="button" class="close-button" data-close aria-label="Cerrar">×</button></div>
+      <div class="form-grid">
+        <label class="field field-wide">Nombre<input name="title" required placeholder="Ej. Mercado vintage de Galicia"></label>
+        <label class="field">Fecha<input name="date" required type="date"></label>
+        <label class="field">Tipo<select name="type"><option>Mercado</option><option>Festival</option><option>Feria</option><option>Pop-up</option><option>Campaña</option><option>Tarea</option><option>Entrega</option></select></label>
+        <label class="field">Lugar<input name="location" placeholder="Ciudad o recinto"></label>
+        <label class="field">Presupuesto (€)<input name="budget" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0,00"></label>
+        <label class="field field-wide">Notas<textarea name="notes" rows="2" placeholder="Montaje, contacto, horario…"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Añadir al calendario</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="invoiceDialog" class="dialog">
+    <form id="invoiceForm">
+      <div class="dialog-header"><div><p class="eyebrow">CAPTURA DE DOCUMENTOS</p><h2>Registrar factura</h2></div><button type="button" class="close-button" data-close aria-label="Cerrar">×</button></div>
+      <label class="upload-zone" id="uploadZone">
+        <input id="invoiceFile" name="file" type="file" accept="image/*,application/pdf" capture="environment">
+        <span class="upload-icon">▣</span>
+        <strong>Haz una foto o adjunta la factura</strong>
+        <small>JPG, PNG o PDF · La imagen queda vinculada al movimiento</small>
+      </label>
+      <div class="file-preview" id="filePreview" hidden></div>
+      <p class="notice"><strong>Versión inicial:</strong> revisa los campos antes de guardar. La lectura automática con IA se activará al conectar la función segura de producción.</p>
+      <div class="form-grid">
+        <label class="field field-wide">Proveedor<input name="vendor" required placeholder="Nombre del proveedor"></label>
+        <label class="field">Total (€)<input name="amount" required inputmode="decimal" type="number" min="0.01" step="0.01"></label>
+        <label class="field">Fecha<input name="date" required type="date"></label>
+        <label class="field field-wide">Categoría<select name="category"><option>Stock</option><option>Ferias</option><option>Transporte</option><option>Marketing</option><option>Operaciones</option><option>Otros</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Guardar factura</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="productDialog" class="dialog">
+    <form id="productForm">
+      <div class="dialog-header"><div><p class="eyebrow">STOCK</p><h2>Nuevo lote</h2></div><button type="button" class="close-button" data-close aria-label="Cerrar">×</button></div>
+      <div class="form-grid">
+        <label class="field field-wide">Referencia del lote<input name="name" required placeholder="Ej. Lote julio · proveedor 01"></label>
+        <label class="field">Categoría<select name="category"><option>Vintage</option><option>Sport</option><option>Grado A</option></select></label>
+        <label class="field">Cantidad (kg)<input name="kg" required type="number" min="0.01" step="0.01" placeholder="0,00"></label>
+        <label class="field">Coste por kg (€)<input name="costPerKg" required type="number" min="0" step="0.01" placeholder="0,00"></label>
+        <label class="field">Venta estimada por kg (€)<input name="pricePerKg" required type="number" min="0" step="0.01" placeholder="0,00"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Añadir al stock</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form id="settingsForm">
+      <div class="dialog-header"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Datos y sincronización</h2></div><button type="button" class="close-button" data-close aria-label="Cerrar">×</button></div>
+      <div class="settings-block">
+        <div><strong>Google Sheets</strong><p>Conecta el endpoint seguro para que ambos socios veáis y editéis los mismos datos.</p></div>
+        <span class="status-badge" id="sheetStatus">Sin conectar</span>
+      </div>
+      <label class="field">URL de sincronización<input id="sheetEndpoint" name="endpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <p class="field-help">La URL se genera al publicar el complemento de Google Apps Script incluido con esta entrega.</p>
+      <div class="settings-actions">
+        <button class="button" type="button" id="exportButton">Exportar copia</button>
+        <label class="button file-button">Importar copia<input id="importFile" type="file" accept="application/json"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Guardar configuración</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
